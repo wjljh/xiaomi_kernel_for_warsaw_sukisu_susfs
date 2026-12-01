@@ -77,3 +77,25 @@ __arm64_sys_execve+0x48
 
 - 内核：`ksu_handle_vfs_fstat` 符号 128 字节（空函数约 8）
 - 设备：KSU root、KPM 模块自动加载、LSPosed `lspd` 运行、`ksud` 由 init 拉起
+
+## 3. input 钩子未关闭（v1.1 修复）
+
+SuSFS 2.4.0 在 `drivers/input/input.c` 增加了内建输入钩子：
+
+```c
+if (static_branch_unlikely(&ksu_is_input_hook_enabled))
+    ksu_handle_input_handle_event(&type, &code, &value);
+```
+
+兼容层把 `ksu_is_input_hook_enabled` 定义成 `DEFINE_STATIC_KEY_TRUE`（恒为真），
+而 Nova 的 `ksu_stop_input_hook_runtime()` 只注销旧的 kprobe、没有关闭这个 key。
+
+后果：系统启动完成后按音量下键仍会计数，累计 3 次触发安全模式，且无法关闭。
+
+**修复**：在 `ksu_stop_input_hook_runtime()` 中补上
+
+```c
+static_branch_disable(&ksu_is_input_hook_enabled);
+```
+
+该函数在 `boot_event.c` 的 post-fs-data 阶段被调用，符合「安全模式只需要早期输入采样」的设计。
