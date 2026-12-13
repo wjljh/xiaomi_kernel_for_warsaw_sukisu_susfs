@@ -2,15 +2,32 @@
 
 REDMI K90 Ultra（代号 **warsaw**）自编译内核项目：**AOSP GKI 6.6.142 + SukiSU Ultra + SuSFS**，附带可复现的构建脚本与 boot.img 打包工具。
 
-> ## 📦 最新版本 v1.0
+> ## 📦 最新版本 v1.2
 >
-> **6.6.142-android15-8-wjljh-2026y11m20d-nova-kpm-4k** —— AOSP GKI 6.6.142 + **SukiSU Nova v3.0.0 (35048)** + **SuSFS v2.4.0** + **KernelPatch e00**
+> **6.6.142-android15-8-wjljh-2026y12m13d-nova-kpm-4k** —— AOSP GKI 6.6.142 + **SukiSU nova7（35189 / UAPI 7）** + **SuSFS v2.4.0** + **KernelPatch e00**
 >
-> - KPM 可用（KP 已注入，模块开机自动加载）
-> - 详见 [docs/RELEASE_v1.0.md](docs/RELEASE_v1.0.md)
-> - SuSFS 2.4.0 移植材料见 [patches/susfs-nova-2.4.0/](patches/susfs-nova-2.4.0/)
+> - **KernelSU UAPI 7**：必须配套 **35189** 版本管理器（见下方下载），旧版（UAPI 6）可能无法与内核通信
+> - SuSFS 2.4.0 完整移植，KPM 可用，LSPosed 正常
+> - 已修复：进入桌面后按音量下键误触发安全模式
+> - Release 说明：[v1.2](https://github.com/wjljh/xiaomi_kernel_for_warsaw_sukisu_susfs/releases/tag/v1.2)
+> - SuSFS 移植材料：[patches/susfs-nova7-2.4.0/](patches/susfs-nova7-2.4.0/)
 >
-> 下方的 v4.3.0 / SuSFS 2.3.0 内容仍然有效，可作为回滚或对照。
+> ### ⬇️ 配套管理器下载（必看）
+>
+> 内核为 **UAPI 7**，请使用 **35189** 版管理器。来源：上游 [manager-ci 滚动构建](https://codeberg.org/zako_nya/SukiSU/releases/tag/manager-ci)
+>
+> | 架构 | 下载链接 |
+> |---|---|
+> | **arm64-v8a**（本机） | [SukiSU_Nova_v3.0.0-r1_35189-arm64-v8a-release.apk](https://codeberg.org/zako_nya/SukiSU/releases/download/manager-ci/SukiSU_Nova_v3.0.0-r1_35189-arm64-v8a-release.apk) |
+> | armeabi-v7a | [SukiSU_Nova_v3.0.0-r1_35189-armeabi-v7a-release.apk](https://codeberg.org/zako_nya/SukiSU/releases/download/manager-ci/SukiSU_Nova_v3.0.0-r1_35189-armeabi-v7a-release.apk) |
+> | riscv64 | [SukiSU_Nova_v3.0.0-r1_35189-riscv64-release.apk](https://codeberg.org/zako_nya/SukiSU/releases/download/manager-ci/SukiSU_Nova_v3.0.0-r1_35189-riscv64-release.apk) |
+> | x86_64 | [SukiSU_Nova_v3.0.0-r1_35189-x86_64-release.apk](https://codeberg.org/zako_nya/SukiSU/releases/download/manager-ci/SukiSU_Nova_v3.0.0-r1_35189-x86_64-release.apk) |
+>
+> **升级顺序**：先装管理器 APK（让它把 `ksud` 更新到 35189）→ 再刷内核。
+>
+> **上游迁移**：原 GitHub 上游已停滞（`1439545f`，4008 提交），项目迁至 [git.zako.shirkneko.top:20004/shirkneko/SukiSU](https://git.zako.shirkneko.top:20004/shirkneko/SukiSU)（`2fdbb65`，4193 提交）。
+>
+> 下方 v4.3.0 / SuSFS 2.3.0 的内容为历史版本，仍可作为回滚参考。
 
 ## 特性
 
